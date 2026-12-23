@@ -3,4 +3,4 @@
 set -euo pipefail
 echo "Building grader..."
 sleep 5
-echo "Built grader"
+echo "Built grader changed for .."
