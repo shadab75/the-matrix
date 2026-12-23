@@ -63,6 +63,7 @@ jobs:
         id: changes
         env:
           BEFORE: ${{ github.event.before }}
+        shell: bash
         run: |
           if [[ "$BEFORE" =~ ^0+$ ]]; then
             SERVICES='["grader","notifier","scoreboard"]'
@@ -97,4 +98,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build service
-        run: bash services/${{ matrix.service }}/build.sh
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          bash "services/${SERVICE}/build.sh"
+          echo "Built ${SERVICE}"
