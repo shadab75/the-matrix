@@ -9,3 +9,5 @@ bash services/grader/build.sh      # every service has its own build script
 ```
 
 Python 3.15 support is in progress: one test is known to fail on 3.15 release candidates.
+
+CI workflow is now enabled for the qscore project.
